@@ -4,6 +4,7 @@ struct StatusStrip: View {
     let mode: DeskMode
     let softOffCount: Int
     let failSafeArmed: Bool
+    var awakeSummary: String? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -22,14 +23,25 @@ struct StatusStrip: View {
                     .foregroundStyle(failSafeArmed ? Color.secondary : Color.orange)
             }
 
-            if softOffCount > 0 {
-                Text(softOffCount == 1 ? "1 display soft-off" : "\(softOffCount) displays soft-off")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                Text("All connected displays on")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            HStack(spacing: 8) {
+                if softOffCount > 0 {
+                    Text(softOffCount == 1 ? "1 display soft-off" : "\(softOffCount) displays soft-off")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("All connected displays on")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if let awakeSummary {
+                    Text("·")
+                        .font(.caption)
+                        .foregroundStyle(.tertiary)
+                    Text(awakeSummary)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .accessibilityElement(children: .combine)

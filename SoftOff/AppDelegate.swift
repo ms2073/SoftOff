@@ -39,12 +39,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         let defaults = UserDefaults.standard
+
+        // Always try to restore normal sleep policy for Awake module.
+        if defaults.object(forKey: "awake.restoreSleepOnQuit") as? Bool ?? true {
+            if Thread.isMainThread {
+                MainActor.assumeIsolated {
+                    AwakeService().handleAppWillTerminate()
+                }
+            } else {
+                DispatchQueue.main.sync {
+                    AwakeService().handleAppWillTerminate()
+                }
+            }
+        }
+
         let restoreOnQuit = defaults.object(forKey: "failSafe.restoreOnQuit") as? Bool ?? true
         guard restoreOnQuit else {
             defaults.set(false, forKey: "failSafe.watchdogRunning")
             return
         }
-        // Synchronously restore before process exit.
+        // Synchronously restore displays before process exit.
         Self.forceRestoreAllDisplays()
         defaults.set(false, forKey: "failSafe.watchdogRunning")
         defaults.removeObject(forKey: "failSafe.lastSoftOffIDs")

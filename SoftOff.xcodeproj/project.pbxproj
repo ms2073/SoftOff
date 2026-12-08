@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		129AF8572FB971ADBC3FA9F4 /* AwakeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FFA2C74A6D2BAE7C237ABA /* AwakeService.swift */; };
 		22A3C9169671CE32DCFC3944 /* QuickModesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */; };
 		37AEF6C673A54E9AB310BF3F /* DisplayListSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22220FC41A610E0CC70B4754 /* DisplayListSection.swift */; };
 		3DB32054F692A8025AF8F579 /* SnapshotExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F2082B63347A6484388CCE /* SnapshotExporter.swift */; };
@@ -28,6 +29,7 @@
 		CE9CB4B55D3E3EEC208864F1 /* StatusStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */; };
 		D5CD7E71408D9E243F94DE73 /* ModeHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */; };
 		D651827C534EA20F9784C171 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */; };
+		E3513415AAB42512BDA0F164 /* AwakeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15018AFDB9E1D973027916F /* AwakeSection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -49,10 +51,12 @@
 		952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
 		AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusStrip.swift; sourceTree = "<group>"; };
 		B3F1699C5E8852C5534C22FB /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		C4FFA2C74A6D2BAE7C237ABA /* AwakeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeService.swift; sourceTree = "<group>"; };
 		C61943DEE4C69B6DF3713E54 /* SoftOff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoftOff.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickModesSection.swift; sourceTree = "<group>"; };
 		DE60F2586AAF337C07899D53 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E2AFA45F9E4A462804A62983 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		F15018AFDB9E1D973027916F /* AwakeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeSection.swift; sourceTree = "<group>"; };
 		F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeHUD.swift; sourceTree = "<group>"; };
 		F3E74BEC557E523150840FF9 /* ProfilesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesSection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -85,6 +89,7 @@
 		7E32BE9B008CE8198588B942 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				C4FFA2C74A6D2BAE7C237ABA /* AwakeService.swift */,
 				46906276AC578C576521F0A7 /* DisplayService.swift */,
 				5385A7CB0FF4D8BBF9930AE8 /* FailSafeService.swift */,
 				E2AFA45F9E4A462804A62983 /* HotkeyService.swift */,
@@ -116,6 +121,7 @@
 		EF60AF11953886A0FA0D3909 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				F15018AFDB9E1D973027916F /* AwakeSection.swift */,
 				22220FC41A610E0CC70B4754 /* DisplayListSection.swift */,
 				38A5E28A47C073129C708676 /* FailSafeFooter.swift */,
 				1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */,
@@ -197,6 +203,8 @@
 			files = (
 				B1289D51346FC872E1586003 /* AppDelegate.swift in Sources */,
 				A28FCE64DBBB8241060AAFE0 /* AppModel.swift in Sources */,
+				E3513415AAB42512BDA0F164 /* AwakeSection.swift in Sources */,
+				129AF8572FB971ADBC3FA9F4 /* AwakeService.swift in Sources */,
 				886F49B47E8CE0C9D8E7D0D7 /* DeskMode.swift in Sources */,
 				796A516608C84673F9DC166E /* DeskProfile.swift in Sources */,
 				7B205106B9EC1DD5EA0B3748 /* DisplayInfo.swift in Sources */,

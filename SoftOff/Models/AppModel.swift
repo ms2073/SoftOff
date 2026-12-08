@@ -22,6 +22,7 @@ final class AppModel: ObservableObject {
     let failSafe: FailSafeService
     let profiles: ProfileStore
     let hotkeys: HotkeyService
+    let awake: AwakeService
 
     @Published var currentMode: DeskMode = .extend
     @Published var statusMessage: String?
@@ -37,13 +38,15 @@ final class AppModel: ObservableObject {
         displayService: DisplayService? = nil,
         failSafe: FailSafeService? = nil,
         profiles: ProfileStore? = nil,
-        hotkeys: HotkeyService? = nil
+        hotkeys: HotkeyService? = nil,
+        awake: AwakeService? = nil
     ) {
         let displays = displayService ?? DisplayService()
         self.displayService = displays
         self.failSafe = failSafe ?? FailSafeService()
         self.profiles = profiles ?? ProfileStore()
         self.hotkeys = hotkeys ?? HotkeyService()
+        self.awake = awake ?? AwakeService()
 
         self.displayService.onPotentialUnsafeUnplug = { [weak self] in
             guard let self else { return }
@@ -71,6 +74,7 @@ final class AppModel: ObservableObject {
                 guard let self else { return }
                 self.autoRestoreTask?.cancel()
                 self.hotkeys.unregisterAll()
+                self.awake.handleAppWillTerminate()
                 self.failSafe.handleAppWillTerminate(displayService: self.displayService)
             }
         }
@@ -203,6 +207,28 @@ final class AppModel: ObservableObject {
         if !ok {
             showError("That hotkey is already assigned to another mode")
         }
+    }
+
+    @discardableResult
+    func setOpenLidAwake(_ enabled: Bool, allowIndefinite: Bool = false) -> Bool {
+        let ok = awake.setOpenLidAwake(enabled, allowIndefinite: allowIndefinite)
+        if ok {
+            statusMessage = enabled ? awake.statusSummary : "Keep awake off"
+        } else if let err = awake.lastError {
+            showError(err)
+        }
+        return ok
+    }
+
+    @discardableResult
+    func setLidClosedAwake(_ enabled: Bool) -> Bool {
+        let ok = awake.setLidClosedAwake(enabled)
+        if ok {
+            statusMessage = enabled ? "Lid-closed awake on" : "Lid-closed awake off"
+        } else if let err = awake.lastError {
+            showError(err)
+        }
+        return ok
     }
 
     private func evaluateRiskPostChange(before: Set<CGDirectDisplayID>) {

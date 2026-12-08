@@ -73,6 +73,61 @@ struct SettingsView: View {
             .tabItem { Label("Fail-safe", systemImage: "shield") }
 
             Form {
+                Picker("Open-lid default duration", selection: Binding(
+                    get: { appModel.awake.openLidDuration },
+                    set: { appModel.awake.openLidDuration = $0 }
+                )) {
+                    ForEach(AwakeService.OpenLidDuration.allCases) { duration in
+                        Text(duration.title).tag(duration)
+                    }
+                }
+
+                Toggle(
+                    "Lid-closed: AC power only",
+                    isOn: Binding(
+                        get: { appModel.awake.lidClosedACOnly },
+                        set: { appModel.awake.lidClosedACOnly = $0 }
+                    )
+                )
+
+                Stepper(
+                    value: Binding(
+                        get: { appModel.awake.batteryFloorPercent },
+                        set: { appModel.awake.batteryFloorPercent = min(50, max(5, $0)) }
+                    ),
+                    in: 5...50,
+                    step: 5
+                ) {
+                    Text("Battery floor: \(appModel.awake.batteryFloorPercent)%")
+                }
+
+                Stepper(
+                    value: Binding(
+                        get: { appModel.awake.lidClosedMaxMinutes },
+                        set: { appModel.awake.lidClosedMaxMinutes = min(180, max(15, $0)) }
+                    ),
+                    in: 15...180,
+                    step: 15
+                ) {
+                    Text("Lid-closed max duration: \(appModel.awake.lidClosedMaxMinutes)m")
+                }
+
+                Toggle(
+                    "Restore normal sleep on quit/crash",
+                    isOn: Binding(
+                        get: { appModel.awake.restoreSleepOnQuit },
+                        set: { appModel.awake.restoreSleepOnQuit = $0 }
+                    )
+                )
+
+                Text("Lid-closed awake needs a privileged helper (not installed in this build). Open-lid keep-awake uses IOPM assertions.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding()
+            .tabItem { Label("Awake", systemImage: "cup.and.saucer") }
+
+            Form {
                 ForEach(appModel.hotkeys.bindings) { binding in
                     HStack {
                         Text(binding.label)

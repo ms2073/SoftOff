@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Primary SoftOff panel: Modes → Displays → Profiles → Fail-safe.
+/// Primary SoftOff panel: Modes → Displays → Profiles → Awake → Fail-safe.
 struct MenuBarPanel: View {
     @EnvironmentObject private var appModel: AppModel
 
@@ -9,7 +9,8 @@ struct MenuBarPanel: View {
             StatusStrip(
                 mode: appModel.currentMode,
                 softOffCount: appModel.softOffCount,
-                failSafeArmed: appModel.failSafe.isArmed
+                failSafeArmed: appModel.failSafe.isArmed,
+                awakeSummary: appModel.awake.statusSummary
             )
 
             QuickModesSection(selected: appModel.currentMode, enabled: appModel.canControlDisplays) { mode in
@@ -25,6 +26,10 @@ struct MenuBarPanel: View {
             Divider()
 
             ProfilesSection()
+
+            Divider()
+
+            AwakeSection()
 
             if let message = appModel.statusMessage {
                 Text(message)
