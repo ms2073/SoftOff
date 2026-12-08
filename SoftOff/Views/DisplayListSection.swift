@@ -10,9 +10,16 @@ struct DisplayListSection: View {
                 .foregroundStyle(.secondary)
                 .tracking(0.6)
 
+            if let unavailable = appModel.softDisconnectUnavailableMessage {
+                Label(unavailable, systemImage: "exclamationmark.triangle")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
             ForEach(appModel.displayService.displays) { display in
-                DisplayRow(display: display) {
-                    appModel.toggleDisplay(display)
+                DisplayRow(display: display, isControlEnabled: appModel.canControlDisplays) {
+                    appModel.requestToggleDisplay(display)
                 } onIdentify: {
                     appModel.displayService.identify(display.id)
                 }
@@ -29,6 +36,7 @@ struct DisplayListSection: View {
 
 struct DisplayRow: View {
     let display: DisplayInfo
+    let isControlEnabled: Bool
     let onToggle: () -> Void
     let onIdentify: () -> Void
 
@@ -76,8 +84,10 @@ struct DisplayRow: View {
                         Capsule(style: .continuous)
                             .strokeBorder(isOn ? Color.accentColor.opacity(0.45) : Color.primary.opacity(0.12), lineWidth: 1)
                     )
+                    .opacity(isControlEnabled ? 1 : 0.45)
             }
             .buttonStyle(.plain)
+            .disabled(!isControlEnabled)
             .accessibilityLabel("\(display.name) \(isOn ? "on" : "off")")
             .accessibilityAddTraits(.isButton)
         }
@@ -85,6 +95,7 @@ struct DisplayRow: View {
         .contextMenu {
             Button("Identify Display", action: onIdentify)
             Button(isOn ? "Soft-off" : "Enable", action: onToggle)
+                .disabled(!isControlEnabled)
         }
         .padding(.vertical, 2)
     }

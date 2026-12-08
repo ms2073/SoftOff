@@ -12,6 +12,22 @@ struct SettingsView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
+                Picker("Soft-disconnect engine", selection: Binding(
+                    get: { appModel.displayService.spiPolicy },
+                    set: { appModel.displayService.spiPolicy = $0 }
+                )) {
+                    ForEach(DisplayService.SPIPolicy.allCases) { policy in
+                        Text(policy.title).tag(policy)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                if let availability = appModel.softDisconnectUnavailableMessage {
+                    Text(availability)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
+
                 Toggle(
                     "Keep soft-offs across restarts",
                     isOn: Binding(
@@ -19,7 +35,7 @@ struct SettingsView: View {
                         set: { appModel.failSafe.keepAcrossRestarts = $0 }
                     )
                 )
-                Text("Off by default. Uses permanent display configure when SPI is wired.")
+                Text("Off by default. Permanent config is brittle and should be used carefully.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -41,16 +57,41 @@ struct SettingsView: View {
                         set: { appModel.failSafe.restoreOnUnplug = $0 }
                     )
                 )
+
+                Stepper(
+                    value: Binding(
+                        get: { appModel.failSafe.riskyAutoRestoreSeconds },
+                        set: { appModel.failSafe.riskyAutoRestoreSeconds = $0 }
+                    ),
+                    in: 5...60,
+                    step: 1
+                ) {
+                    Text("Risky auto-restore timeout: \(appModel.failSafe.riskyAutoRestoreSeconds)s")
+                }
             }
             .padding()
             .tabItem { Label("Fail-safe", systemImage: "shield") }
 
             Form {
                 ForEach(appModel.hotkeys.bindings) { binding in
-                    LabeledContent(binding.label, value: binding.shortcutDisplay)
+                    HStack {
+                        Text(binding.label)
+                        Spacer()
+                        Picker(binding.label, selection: Binding(
+                            get: { binding.keyCode },
+                            set: { appModel.setHotkey($0, for: binding.id) }
+                        )) {
+                            ForEach(HotkeyService.keyOptions) { option in
+                                Text("⌃⌥⌘\(option.label)").tag(option.id)
+                            }
+                        }
+                        .labelsHidden()
+                        .frame(width: 140)
+                    }
                 }
-                LabeledContent("Open panel", value: appModel.hotkeys.panelShortcutDisplay)
-                Text("TODO: Remappable global hotkeys")
+
+                LabeledContent("Status", value: appModel.hotkeys.isRegistered ? "Registered" : "Unavailable")
+                Text("Hotkeys use fixed modifiers (⌃⌥⌘) with remappable letter keys.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

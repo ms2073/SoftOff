@@ -12,9 +12,9 @@ struct MenuBarPanel: View {
                 failSafeArmed: appModel.failSafe.isArmed
             )
 
-            QuickModesSection(selected: appModel.currentMode) { mode in
+            QuickModesSection(selected: appModel.currentMode, enabled: appModel.canControlDisplays) { mode in
                 withAnimation(.easeOut(duration: 0.12)) {
-                    appModel.applyMode(mode)
+                    appModel.requestApplyMode(mode)
                 }
             }
 
@@ -30,7 +30,7 @@ struct MenuBarPanel: View {
                 Text(message)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
+                    .lineLimit(3)
             }
 
             FailSafeFooter()
@@ -38,6 +38,32 @@ struct MenuBarPanel: View {
         .padding(12)
         .frame(width: 328)
         .onAppear { appModel.refresh() }
+        .alert("Risk confirmation", isPresented: Binding(
+            get: { appModel.pendingRiskConfirmation != nil },
+            set: { if !$0 { appModel.cancelRiskAction() } }
+        ), presenting: appModel.pendingRiskConfirmation) { _ in
+            Button("Cancel", role: .cancel) { appModel.cancelRiskAction() }
+            Button("Proceed", role: .destructive) { appModel.confirmRiskAction() }
+        } message: { pending in
+            Text("\(pending.title)\n\n\(pending.message)")
+        }
+        .alert("Keep this state?", isPresented: Binding(
+            get: { appModel.pendingAutoRestoreCheck != nil },
+            set: { if !$0 { appModel.confirmKeepCurrentState() } }
+        ), presenting: appModel.pendingAutoRestoreCheck) { pending in
+            Button("Restore now", role: .destructive) { appModel.restoreNowFromSafetyPrompt() }
+            Button("Keep off") { appModel.confirmKeepCurrentState() }
+        } message: { pending in
+            Text("\(pending.message)")
+        }
+        .alert("SoftOff Error", isPresented: Binding(
+            get: { appModel.errorAlert != nil },
+            set: { if !$0 { appModel.errorAlert = nil } }
+        )) {
+            Button("OK", role: .cancel) { appModel.errorAlert = nil }
+        } message: {
+            Text(appModel.errorAlert ?? "Unknown error")
+        }
     }
 }
 

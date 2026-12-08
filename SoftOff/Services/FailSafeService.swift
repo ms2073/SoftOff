@@ -16,6 +16,11 @@ final class FailSafeService: ObservableObject {
         didSet { defaults.set(keepAcrossRestarts, forKey: Keys.keepAcrossRestarts) }
     }
 
+    /// Seconds before risky display changes auto-restore unless user confirms.
+    @Published var riskyAutoRestoreSeconds: Int {
+        didSet { defaults.set(riskyAutoRestoreSeconds, forKey: Keys.riskyAutoRestoreSeconds) }
+    }
+
     var isArmed: Bool { restoreOnQuit || restoreOnUnplug }
 
     private let defaults: UserDefaults
@@ -24,6 +29,7 @@ final class FailSafeService: ObservableObject {
         static let restoreOnQuit = "failSafe.restoreOnQuit"
         static let restoreOnUnplug = "failSafe.restoreOnUnplug"
         static let keepAcrossRestarts = "failSafe.keepAcrossRestarts"
+        static let riskyAutoRestoreSeconds = "failSafe.riskyAutoRestoreSeconds"
         static let watchdogRunning = "failSafe.watchdogRunning"
         static let lastSoftOffIDs = "failSafe.lastSoftOffIDs"
     }
@@ -33,6 +39,8 @@ final class FailSafeService: ObservableObject {
         self.restoreOnQuit = defaults.object(forKey: Keys.restoreOnQuit) as? Bool ?? true
         self.restoreOnUnplug = defaults.object(forKey: Keys.restoreOnUnplug) as? Bool ?? true
         self.keepAcrossRestarts = defaults.bool(forKey: Keys.keepAcrossRestarts)
+        let timeout = defaults.object(forKey: Keys.riskyAutoRestoreSeconds) as? Int ?? 12
+        self.riskyAutoRestoreSeconds = max(5, min(timeout, 60))
     }
 
     func markRuntimeStarted(currentSoftOffIDs: Set<CGDirectDisplayID>) {

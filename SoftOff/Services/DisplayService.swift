@@ -5,9 +5,30 @@ import Foundation
 
 @MainActor
 final class DisplayService: ObservableObject {
+    enum SPIPolicy: String, CaseIterable, Identifiable {
+        case automatic
+        case disabled
+        case forceEnabled
+
+        var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .automatic: return "Automatic"
+            case .disabled: return "Disabled"
+            case .forceEnabled: return "Force SPI"
+            }
+        }
+    }
+
     @Published private(set) var displays: [DisplayInfo] = []
     @Published private(set) var spiAvailable = false
     @Published var lastError: String?
+    @Published var spiPolicy: SPIPolicy {
+        didSet {
+            defaults.set(spiPolicy.rawValue, forKey: Keys.spiPolicy)
+            refreshSPIAvailability()
+        }
+    }
 
     private(set) var softOffIDs: Set<CGDirectDisplayID> = []
 
@@ -20,14 +41,18 @@ final class DisplayService: ObservableObject {
 
     private enum Keys {
         static let softOffIDs = "display.softOffIDs"
+        static let spiPolicy = "display.spiPolicy"
     }
 
     init(usePreviewFixtures: Bool = false, defaults: UserDefaults = .standard) {
         self.usePreviewFixtures = usePreviewFixtures
         self.defaults = defaults
 
+        let storedPolicy = defaults.string(forKey: Keys.spiPolicy)
+        self.spiPolicy = SPIPolicy(rawValue: storedPolicy ?? "") ?? .automatic
+
         restorePersistedSoftOffIDs()
-        spiAvailable = SoftDisconnectSPI.isAvailable && !usePreviewFixtures
+        refreshSPIAvailability()
         refresh()
         registerDisplayCallbackIfNeeded()
     }
@@ -38,11 +63,44 @@ final class DisplayService: ObservableObject {
         }
     }
 
+    var isSoftDisconnectEnabled: Bool {
+        guard !usePreviewFixtures else { return true }
+        if spiPolicy == .disabled { return false }
+        return spiAvailable
+    }
+
+    var availabilityMessage: String? {
+        if usePreviewFixtures { return nil }
+        if spiPolicy == .disabled {
+            return "Soft-disconnect disabled in Settings"
+        }
+        if !spiAvailable {
+            return "Soft-disconnect unavailable on this macOS build"
+        }
+        return nil
+    }
+
+    func refreshSPIAvailability() {
+        guard !usePreviewFixtures else {
+            spiAvailable = false
+            return
+        }
+
+        let symbolsAvailable = SoftDisconnectSPI.isAvailable
+        switch spiPolicy {
+        case .automatic, .forceEnabled:
+            spiAvailable = symbolsAvailable
+        case .disabled:
+            spiAvailable = false
+        }
+    }
+
     func refresh() {
+        refreshSPIAvailability()
+
         if usePreviewFixtures {
             displays = DisplayInfo.previewSamples
             softOffIDs = Set(displays.filter(\.isSoftOff).map(\.id))
-            spiAvailable = false
             persistSoftOffIDs()
             return
         }
@@ -110,7 +168,7 @@ final class DisplayService: ObservableObject {
         if !enabled {
             let remaining = displays.filter { $0.id != id && $0.isEnabled && !$0.isSoftOff }
             if remaining.isEmpty {
-                lastError = "Can't soft-off the last display"
+                lastError = "Can't soft-off the last active display"
                 return false
             }
         }
@@ -121,8 +179,8 @@ final class DisplayService: ObservableObject {
             return true
         }
 
-        guard spiAvailable else {
-            lastError = "Soft-disconnect SPI unavailable"
+        guard isSoftDisconnectEnabled else {
+            lastError = availabilityMessage ?? "Soft-disconnect unavailable"
             return false
         }
 
@@ -140,45 +198,57 @@ final class DisplayService: ObservableObject {
     func applyMode(_ mode: DeskMode, permanent: Bool = false) -> Bool {
         refresh()
 
+        guard isSoftDisconnectEnabled || usePreviewFixtures else {
+            lastError = availabilityMessage ?? "Soft-disconnect unavailable"
+            return false
+        }
+
+        let before = softOffIDs
+        let ok: Bool
+
         switch mode {
         case .laptopOnly:
-            var ok = true
+            var success = true
             for display in displays where !display.isBuiltIn && display.isEnabled {
-                ok = setEnabled(false, for: display.id, permanent: permanent) && ok
+                success = setEnabled(false, for: display.id, permanent: permanent) && success
             }
             if let builtIn = displays.first(where: \.isBuiltIn), builtIn.isSoftOff {
-                ok = setEnabled(true, for: builtIn.id, permanent: permanent) && ok
+                success = setEnabled(true, for: builtIn.id, permanent: permanent) && success
             }
-            refresh()
-            return ok
+            ok = success
 
         case .externalsOnly:
             guard displays.contains(where: { !$0.isBuiltIn }) else {
                 lastError = "Connect an external display"
                 return false
             }
-
-            var ok = true
+            var success = true
             for display in displays where display.isBuiltIn && display.isEnabled {
-                ok = setEnabled(false, for: display.id, permanent: permanent) && ok
+                success = setEnabled(false, for: display.id, permanent: permanent) && success
             }
             for display in displays where !display.isBuiltIn && display.isSoftOff {
-                ok = setEnabled(true, for: display.id, permanent: permanent) && ok
+                success = setEnabled(true, for: display.id, permanent: permanent) && success
             }
-            refresh()
-            return ok
+            ok = success
 
         case .extend:
-            var ok = true
+            var success = true
             for display in displays where display.isSoftOff {
-                ok = setEnabled(true, for: display.id, permanent: permanent) && ok
+                success = setEnabled(true, for: display.id, permanent: permanent) && success
             }
-            refresh()
-            return ok
+            ok = success
 
         case .custom:
-            return true
+            ok = true
         }
+
+        if !ok {
+            rollback(to: before, permanent: false)
+            lastError = "Display change failed; restored previous state"
+        }
+
+        refresh()
+        return ok
     }
 
     func identify(_ id: CGDirectDisplayID) {
@@ -200,6 +270,16 @@ final class DisplayService: ObservableObject {
         for id in ids {
             _ = setEnabled(true, for: id, permanent: permanent)
         }
+        refresh()
+    }
+
+    func rollback(to previousSoftOffIDs: Set<CGDirectDisplayID>, permanent: Bool) {
+        let currentlySoftOff = softOffIDs
+        let toEnable = currentlySoftOff.subtracting(previousSoftOffIDs)
+        let toDisable = previousSoftOffIDs.subtracting(currentlySoftOff)
+
+        for id in toEnable { _ = setEnabled(true, for: id, permanent: permanent) }
+        for id in toDisable { _ = setEnabled(false, for: id, permanent: permanent) }
         refresh()
     }
 
@@ -258,7 +338,6 @@ final class DisplayService: ObservableObject {
         }
 
         if flags.contains(.removeFlag), softOffIDs.contains(display) {
-            // If a soft-off display disappears physically, drop stale tracked state.
             softOffIDs.remove(display)
             persistSoftOffIDs()
             refresh()
