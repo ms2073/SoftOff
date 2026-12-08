@@ -9,3 +9,4 @@ xcuserdata/
 *.dSYM.zip
 *.dSYM
 .playwright-mcp/
+dist/

@@ -12,6 +12,7 @@ enum SoftDisconnectSPI {
         case beginFailed(CGError)
         case configureFailed(code: Int32)
         case completeFailed(code: Int32)
+        case verifyFailed
 
         var errorDescription: String? {
             switch self {
@@ -23,6 +24,8 @@ enum SoftDisconnectSPI {
                 return "CGSConfigureDisplayEnabled failed (\(code))"
             case .completeFailed(let code):
                 return "CGSCompleteDisplayConfiguration failed (\(code))"
+            case .verifyFailed:
+                return "Display state did not match requested soft-disconnect result"
             }
         }
     }
@@ -32,6 +35,12 @@ enum SoftDisconnectSPI {
 
     private static let configureSymbol = "CGSConfigureDisplayEnabled"
     private static let completeSymbol = "CGSCompleteDisplayConfiguration"
+
+    /// Observed on macOS 27 / M3 Pro: `CGSCompleteDisplayConfiguration` often
+    /// rejects `.forSession` (1) with code 1001 on re-enable, while `.forAppOnly` (0) succeeds.
+    private static let sessionCompleteOption = Int32(CGConfigureOption.forAppOnly.rawValue)
+    private static let permanentCompleteOption = Int32(CGConfigureOption.permanently.rawValue)
+    private static let sessionFallbackOption = Int32(CGConfigureOption.forSession.rawValue)
 
     static var isAvailable: Bool {
         resolve(ConfigureEnabledFn.self, named: configureSymbol) != nil
@@ -50,6 +59,43 @@ enum SoftDisconnectSPI {
             throw SPIError.unavailable
         }
 
+        // Already in desired state.
+        if enabled && CGDisplayIsOnline(id) != 0 { return }
+        if !enabled && CGDisplayIsOnline(id) == 0 { return }
+
+        var lastError: SPIError = .verifyFailed
+        for preferFallback in [false, true] {
+            do {
+                try apply(
+                    id: id,
+                    enabled: enabled,
+                    permanent: permanent,
+                    configureEnabled: configureEnabled,
+                    complete: complete,
+                    preferFallback: preferFallback
+                )
+                // Brief settle for display topology updates.
+                usleep(150_000)
+                let onlineNow = CGDisplayIsOnline(id) != 0
+                if enabled == onlineNow {
+                    return
+                }
+                lastError = .verifyFailed
+            } catch let err as SPIError {
+                lastError = err
+            }
+        }
+        throw lastError
+    }
+
+    private static func apply(
+        id: CGDirectDisplayID,
+        enabled: Bool,
+        permanent: Bool,
+        configureEnabled: ConfigureEnabledFn,
+        complete: CompleteFn,
+        preferFallback: Bool
+    ) throws {
         var config: CGDisplayConfigRef?
         let begin = CGBeginDisplayConfiguration(&config)
         guard begin == .success, let config else {
@@ -58,15 +104,19 @@ enum SoftDisconnectSPI {
 
         let configureCode = configureEnabled(config, id, enabled)
         guard configureCode == 0 else {
-            _ = complete(config, Int32(CGConfigureOption.forSession.rawValue))
+            _ = complete(config, sessionCompleteOption)
             throw SPIError.configureFailed(code: configureCode)
         }
 
-        let option = Int32((permanent ? CGConfigureOption.permanently : .forSession).rawValue)
-        let completeCode = complete(config, option)
-        guard completeCode == 0 else {
-            throw SPIError.completeFailed(code: completeCode)
+        if permanent {
+            let code = complete(config, permanentCompleteOption)
+            guard code == 0 else { throw SPIError.completeFailed(code: code) }
+            return
         }
+
+        let primary = preferFallback ? sessionFallbackOption : sessionCompleteOption
+        let code = complete(config, primary)
+        guard code == 0 else { throw SPIError.completeFailed(code: code) }
     }
 
     private static func resolve<T>(_ type: T.Type, named symbol: String) -> T? {

@@ -52,21 +52,31 @@ final class FailSafeService: ObservableObject {
         saveSoftOffSnapshot(currentSoftOffIDs)
     }
 
-    /// Returns IDs that may need restore because previous run exited uncleanly.
-    func recoverCrashIfNeeded(displayService: DisplayService) {
+    /// Restores displays after an unclean exit. Returns whether recovery succeeded.
+    @discardableResult
+    func recoverCrashIfNeeded(displayService: DisplayService) -> Bool {
         let wasRunning = defaults.bool(forKey: Keys.watchdogRunning)
-        guard wasRunning else { return }
+        guard wasRunning else { return false }
 
-        let persisted = defaults.array(forKey: Keys.lastSoftOffIDs) as? [Int] ?? []
+        let persisted = Self.intArray(from: defaults, key: Keys.lastSoftOffIDs)
         let ids = persisted.map { CGDirectDisplayID($0) }
+        var ok = true
+
         if !ids.isEmpty {
-            displayService.restore(ids: ids, permanent: false)
-        } else {
+            for id in ids {
+                ok = displayService.setEnabled(true, for: id, permanent: false) && ok
+            }
+            displayService.refresh()
+        } else if !displayService.softOffIDs.isEmpty {
             displayService.restoreAllSoftOffs(permanent: false)
+            ok = displayService.softOffIDs.isEmpty
         }
 
-        defaults.set(false, forKey: Keys.watchdogRunning)
-        defaults.removeObject(forKey: Keys.lastSoftOffIDs)
+        if ok {
+            defaults.set(false, forKey: Keys.watchdogRunning)
+            defaults.removeObject(forKey: Keys.lastSoftOffIDs)
+        }
+        return ok
     }
 
     func handleAppWillTerminate(displayService: DisplayService) {
@@ -84,5 +94,14 @@ final class FailSafeService: ObservableObject {
 
     private func saveSoftOffSnapshot(_ ids: Set<CGDirectDisplayID>) {
         defaults.set(ids.map { Int($0) }, forKey: Keys.lastSoftOffIDs)
+    }
+
+    private static func intArray(from defaults: UserDefaults, key: String) -> [Int] {
+        (defaults.array(forKey: key) as? [Any] ?? []).compactMap { value in
+            if let i = value as? Int { return i }
+            if let n = value as? NSNumber { return n.intValue }
+            if let s = value as? String { return Int(s) }
+            return nil
+        }
     }
 }

@@ -24,7 +24,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.softoff.SoftOff
         PRODUCT_NAME: SoftOff
-        MARKETING_VERSION: "0.1.0"
+        MARKETING_VERSION: "0.1.0-beta.1"
         CURRENT_PROJECT_VERSION: "1"
         INFOPLIST_FILE: SoftOff/Info.plist
         GENERATE_INFOPLIST_FILE: false

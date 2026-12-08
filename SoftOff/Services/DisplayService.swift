@@ -313,8 +313,17 @@ final class DisplayService: ObservableObject {
     }
 
     private func restorePersistedSoftOffIDs() {
-        let persisted = defaults.array(forKey: Keys.softOffIDs) as? [Int] ?? []
+        let persisted = Self.intArray(from: defaults, key: Keys.softOffIDs)
         softOffIDs = Set(persisted.map { CGDirectDisplayID($0) })
+    }
+
+    private static func intArray(from defaults: UserDefaults, key: String) -> [Int] {
+        (defaults.array(forKey: key) as? [Any] ?? []).compactMap { value in
+            if let i = value as? Int { return i }
+            if let n = value as? NSNumber { return n.intValue }
+            if let s = value as? String { return Int(s) }
+            return nil
+        }
     }
 
     private func registerDisplayCallbackIfNeeded() {
