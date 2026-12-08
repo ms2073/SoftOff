@@ -173,7 +173,7 @@ enum Power {
                 return parts[1] == "1"
             }
         }
-        // Fallback: pmset -g assertions / -g
+        // Fallback: parse SleepDisabled line from `pmset -g` (do not match other "1"s).
         let task2 = Process()
         task2.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
         task2.arguments = ["-g"]
@@ -182,7 +182,13 @@ enum Power {
         try? task2.run()
         task2.waitUntilExit()
         let text2 = String(data: pipe2.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        return text2.contains("SleepDisabled") && text2.contains("1")
+        for line in text2.split(separator: "\n") {
+            let parts = line.split(whereSeparator: { $0.isWhitespace })
+            if parts.count >= 2, parts[0] == "SleepDisabled" {
+                return parts[1] == "1"
+            }
+        }
+        return false
     }
 
     static func onAC() -> Bool {
