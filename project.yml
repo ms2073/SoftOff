@@ -1,0 +1,40 @@
+name: SoftOff
+options:
+  bundleIdPrefix: app.softoff
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGNING_ALLOWED: "YES"
+    CODE_SIGNING_REQUIRED: "NO"
+targets:
+  SoftOff:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: SoftOff
+        excludes:
+          - Resources/**
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.softoff.SoftOff
+        PRODUCT_NAME: SoftOff
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: SoftOff/Info.plist
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        COMBINE_HIDPI_IMAGES: true
+    info:
+      path: SoftOff/Info.plist
+      properties:
+        LSUIElement: true
+    entitlements:
+      path: SoftOff/SoftOff.entitlements

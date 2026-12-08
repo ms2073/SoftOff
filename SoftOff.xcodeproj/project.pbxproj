@@ -1,0 +1,411 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		22A3C9169671CE32DCFC3944 /* QuickModesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */; };
+		37AEF6C673A54E9AB310BF3F /* DisplayListSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22220FC41A610E0CC70B4754 /* DisplayListSection.swift */; };
+		3DB32054F692A8025AF8F579 /* SnapshotExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F2082B63347A6484388CCE /* SnapshotExporter.swift */; };
+		6317C38D8046A8C33E484992 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602D93EEB71D2D705564D464 /* SettingsView.swift */; };
+		639FE888D853ED2F7A11E688 /* FailSafeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5385A7CB0FF4D8BBF9930AE8 /* FailSafeService.swift */; };
+		70184F765FBE4EEAF218FC90 /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2AFA45F9E4A462804A62983 /* HotkeyService.swift */; };
+		796A516608C84673F9DC166E /* DeskProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65ED997718D053ABD53DE871 /* DeskProfile.swift */; };
+		7B205106B9EC1DD5EA0B3748 /* DisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */; };
+		7C99A79BAFE564CCA9A23B33 /* DisplayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46906276AC578C576521F0A7 /* DisplayService.swift */; };
+		886F49B47E8CE0C9D8E7D0D7 /* DeskMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0362496789B7E73A408F2F85 /* DeskMode.swift */; };
+		965977A72F7CE7146270A27B /* SoftOffApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */; };
+		9EB816E2766731AF379C2230 /* FailSafeFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38A5E28A47C073129C708676 /* FailSafeFooter.swift */; };
+		A28FCE64DBBB8241060AAFE0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CD734D130719F894832D8F /* AppModel.swift */; };
+		ABA05955B7753BB5332F0115 /* ProfilesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E74BEC557E523150840FF9 /* ProfilesSection.swift */; };
+		B1289D51346FC872E1586003 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F673D56B8EDF68EC28F7BD /* AppDelegate.swift */; };
+		C5E4E0C866763386999DD9AE /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F1699C5E8852C5534C22FB /* ProfileStore.swift */; };
+		C66BB99C11B0D37906B1BAC2 /* SoftDisconnectSPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F641A16FAE4D71B33536D52 /* SoftDisconnectSPI.swift */; };
+		C8461680399E63EA38CA120C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FDA86FEAC1C6A3574FE7666 /* Assets.xcassets */; };
+		CE9CB4B55D3E3EEC208864F1 /* StatusStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */; };
+		D5CD7E71408D9E243F94DE73 /* ModeHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */; };
+		D651827C534EA20F9784C171 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0362496789B7E73A408F2F85 /* DeskMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskMode.swift; sourceTree = "<group>"; };
+		18CD734D130719F894832D8F /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanel.swift; sourceTree = "<group>"; };
+		1FDA86FEAC1C6A3574FE7666 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		22220FC41A610E0CC70B4754 /* DisplayListSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayListSection.swift; sourceTree = "<group>"; };
+		38A5E28A47C073129C708676 /* FailSafeFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FailSafeFooter.swift; sourceTree = "<group>"; };
+		46906276AC578C576521F0A7 /* DisplayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayService.swift; sourceTree = "<group>"; };
+		4F641A16FAE4D71B33536D52 /* SoftDisconnectSPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftDisconnectSPI.swift; sourceTree = "<group>"; };
+		52F673D56B8EDF68EC28F7BD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		5385A7CB0FF4D8BBF9930AE8 /* FailSafeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FailSafeService.swift; sourceTree = "<group>"; };
+		56A79C083D1779B934774527 /* SoftOff.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SoftOff.entitlements; sourceTree = "<group>"; };
+		602D93EEB71D2D705564D464 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		65ED997718D053ABD53DE871 /* DeskProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskProfile.swift; sourceTree = "<group>"; };
+		79F2082B63347A6484388CCE /* SnapshotExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotExporter.swift; sourceTree = "<group>"; };
+		7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftOffApp.swift; sourceTree = "<group>"; };
+		952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
+		AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusStrip.swift; sourceTree = "<group>"; };
+		B3F1699C5E8852C5534C22FB /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
+		C61943DEE4C69B6DF3713E54 /* SoftOff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoftOff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickModesSection.swift; sourceTree = "<group>"; };
+		DE60F2586AAF337C07899D53 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		E2AFA45F9E4A462804A62983 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeHUD.swift; sourceTree = "<group>"; };
+		F3E74BEC557E523150840FF9 /* ProfilesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesSection.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		64146C2E975B930262D80601 /* SoftOff */ = {
+			isa = PBXGroup;
+			children = (
+				52F673D56B8EDF68EC28F7BD /* AppDelegate.swift */,
+				1FDA86FEAC1C6A3574FE7666 /* Assets.xcassets */,
+				DE60F2586AAF337C07899D53 /* Info.plist */,
+				79F2082B63347A6484388CCE /* SnapshotExporter.swift */,
+				56A79C083D1779B934774527 /* SoftOff.entitlements */,
+				7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */,
+				8347CCB1C79CBF1D5439B943 /* Models */,
+				7E32BE9B008CE8198588B942 /* Services */,
+				EF60AF11953886A0FA0D3909 /* Views */,
+			);
+			path = SoftOff;
+			sourceTree = "<group>";
+		};
+		65B27457DE3D5029B314CA43 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C61943DEE4C69B6DF3713E54 /* SoftOff.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7E32BE9B008CE8198588B942 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				46906276AC578C576521F0A7 /* DisplayService.swift */,
+				5385A7CB0FF4D8BBF9930AE8 /* FailSafeService.swift */,
+				E2AFA45F9E4A462804A62983 /* HotkeyService.swift */,
+				B3F1699C5E8852C5534C22FB /* ProfileStore.swift */,
+				4F641A16FAE4D71B33536D52 /* SoftDisconnectSPI.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		8347CCB1C79CBF1D5439B943 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				18CD734D130719F894832D8F /* AppModel.swift */,
+				0362496789B7E73A408F2F85 /* DeskMode.swift */,
+				65ED997718D053ABD53DE871 /* DeskProfile.swift */,
+				952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9C7DA8204A6A9F6E132A2D5D = {
+			isa = PBXGroup;
+			children = (
+				64146C2E975B930262D80601 /* SoftOff */,
+				65B27457DE3D5029B314CA43 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EF60AF11953886A0FA0D3909 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				22220FC41A610E0CC70B4754 /* DisplayListSection.swift */,
+				38A5E28A47C073129C708676 /* FailSafeFooter.swift */,
+				1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */,
+				F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */,
+				F3E74BEC557E523150840FF9 /* ProfilesSection.swift */,
+				DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */,
+				602D93EEB71D2D705564D464 /* SettingsView.swift */,
+				AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C304970C40520428330DD092 /* SoftOff */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 76000529D70B64E9549B8C4F /* Build configuration list for PBXNativeTarget "SoftOff" */;
+			buildPhases = (
+				E8B42534FCCFBB576D68F768 /* Sources */,
+				6B254831DD3C02C665E6F1D9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SoftOff;
+			packageProductDependencies = (
+			);
+			productName = SoftOff;
+			productReference = C61943DEE4C69B6DF3713E54 /* SoftOff.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FACEE9A6FAB51BD40E52E810 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = CD9E675040314A8491E9A1C3 /* Build configuration list for PBXProject "SoftOff" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 9C7DA8204A6A9F6E132A2D5D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 65B27457DE3D5029B314CA43 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C304970C40520428330DD092 /* SoftOff */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6B254831DD3C02C665E6F1D9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8461680399E63EA38CA120C /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E8B42534FCCFBB576D68F768 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1289D51346FC872E1586003 /* AppDelegate.swift in Sources */,
+				A28FCE64DBBB8241060AAFE0 /* AppModel.swift in Sources */,
+				886F49B47E8CE0C9D8E7D0D7 /* DeskMode.swift in Sources */,
+				796A516608C84673F9DC166E /* DeskProfile.swift in Sources */,
+				7B205106B9EC1DD5EA0B3748 /* DisplayInfo.swift in Sources */,
+				37AEF6C673A54E9AB310BF3F /* DisplayListSection.swift in Sources */,
+				7C99A79BAFE564CCA9A23B33 /* DisplayService.swift in Sources */,
+				9EB816E2766731AF379C2230 /* FailSafeFooter.swift in Sources */,
+				639FE888D853ED2F7A11E688 /* FailSafeService.swift in Sources */,
+				70184F765FBE4EEAF218FC90 /* HotkeyService.swift in Sources */,
+				D651827C534EA20F9784C171 /* MenuBarPanel.swift in Sources */,
+				D5CD7E71408D9E243F94DE73 /* ModeHUD.swift in Sources */,
+				C5E4E0C866763386999DD9AE /* ProfileStore.swift in Sources */,
+				ABA05955B7753BB5332F0115 /* ProfilesSection.swift in Sources */,
+				22A3C9169671CE32DCFC3944 /* QuickModesSection.swift in Sources */,
+				6317C38D8046A8C33E484992 /* SettingsView.swift in Sources */,
+				3DB32054F692A8025AF8F579 /* SnapshotExporter.swift in Sources */,
+				C66BB99C11B0D37906B1BAC2 /* SoftDisconnectSPI.swift in Sources */,
+				965977A72F7CE7146270A27B /* SoftOffApp.swift in Sources */,
+				CE9CB4B55D3E3EEC208864F1 /* StatusStrip.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		67EC81D981EE9140E8AF96DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SoftOff/SoftOff.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SoftOff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softoff.SoftOff;
+				PRODUCT_NAME = SoftOff;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C2E7A775D9FB17D4AE40BA00 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SoftOff/SoftOff.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SoftOff/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.softoff.SoftOff;
+				PRODUCT_NAME = SoftOff;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		CCBFDBA8F05EA6CFC89A4451 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		DD48164DF0C362C01CA462A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		76000529D70B64E9549B8C4F /* Build configuration list for PBXNativeTarget "SoftOff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C2E7A775D9FB17D4AE40BA00 /* Debug */,
+				67EC81D981EE9140E8AF96DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD9E675040314A8491E9A1C3 /* Build configuration list for PBXProject "SoftOff" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CCBFDBA8F05EA6CFC89A4451 /* Debug */,
+				DD48164DF0C362C01CA462A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FACEE9A6FAB51BD40E52E810 /* Project object */;
+}
