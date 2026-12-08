@@ -1,7 +1,6 @@
+import CoreGraphics
 import Foundation
-import Combine
 
-/// Safe defaults: restore soft-offs on quit / crash / unplug.
 @MainActor
 final class FailSafeService: ObservableObject {
     @Published var restoreOnQuit: Bool {
@@ -12,7 +11,7 @@ final class FailSafeService: ObservableObject {
         didSet { defaults.set(restoreOnUnplug, forKey: Keys.restoreOnUnplug) }
     }
 
-    /// When true, soft-disconnects use permanent configure (opt-in; off by default).
+    /// When true, soft-disconnects attempt permanent configure (opt-in, brittle).
     @Published var keepAcrossRestarts: Bool {
         didSet { defaults.set(keepAcrossRestarts, forKey: Keys.keepAcrossRestarts) }
     }
@@ -25,6 +24,8 @@ final class FailSafeService: ObservableObject {
         static let restoreOnQuit = "failSafe.restoreOnQuit"
         static let restoreOnUnplug = "failSafe.restoreOnUnplug"
         static let keepAcrossRestarts = "failSafe.keepAcrossRestarts"
+        static let watchdogRunning = "failSafe.watchdogRunning"
+        static let lastSoftOffIDs = "failSafe.lastSoftOffIDs"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -34,16 +35,46 @@ final class FailSafeService: ObservableObject {
         self.keepAcrossRestarts = defaults.bool(forKey: Keys.keepAcrossRestarts)
     }
 
-    /// Call from AppDelegate / termination path.
-    func handleAppWillTerminate(displayService: DisplayService) {
-        guard restoreOnQuit else { return }
-        displayService.restoreAllSoftOffs()
+    func markRuntimeStarted(currentSoftOffIDs: Set<CGDirectDisplayID>) {
+        defaults.set(true, forKey: Keys.watchdogRunning)
+        saveSoftOffSnapshot(currentSoftOffIDs)
     }
 
-    /// Call when the last external disappears while built-in is soft-off.
+    func markRuntimeHeartbeat(currentSoftOffIDs: Set<CGDirectDisplayID>) {
+        saveSoftOffSnapshot(currentSoftOffIDs)
+    }
+
+    /// Returns IDs that may need restore because previous run exited uncleanly.
+    func recoverCrashIfNeeded(displayService: DisplayService) {
+        let wasRunning = defaults.bool(forKey: Keys.watchdogRunning)
+        guard wasRunning else { return }
+
+        let persisted = defaults.array(forKey: Keys.lastSoftOffIDs) as? [Int] ?? []
+        let ids = persisted.map { CGDirectDisplayID($0) }
+        if !ids.isEmpty {
+            displayService.restore(ids: ids, permanent: false)
+        } else {
+            displayService.restoreAllSoftOffs(permanent: false)
+        }
+
+        defaults.set(false, forKey: Keys.watchdogRunning)
+        defaults.removeObject(forKey: Keys.lastSoftOffIDs)
+    }
+
+    func handleAppWillTerminate(displayService: DisplayService) {
+        if restoreOnQuit {
+            displayService.restoreAllSoftOffs(permanent: false)
+        }
+        defaults.set(false, forKey: Keys.watchdogRunning)
+        defaults.removeObject(forKey: Keys.lastSoftOffIDs)
+    }
+
     func handleDisplayUnplug(displayService: DisplayService) {
         guard restoreOnUnplug else { return }
-        // TODO(SPI): Detect “no usable external remains” via reconfiguration callback.
-        displayService.restoreAllSoftOffs()
+        displayService.restoreAllSoftOffs(permanent: false)
+    }
+
+    private func saveSoftOffSnapshot(_ ids: Set<CGDirectDisplayID>) {
+        defaults.set(ids.map { Int($0) }, forKey: Keys.lastSoftOffIDs)
     }
 }
