@@ -5,7 +5,7 @@ import IOKit.pwr_mgt
 /// SoftOff Awake module — open-lid keep-awake + lid-closed stay-awake with safety defaults.
 ///
 /// Open-lid uses IOPM assertions (no admin).
-/// Lid-closed uses `pmset disablesleep` via a privileged helper — stubbed until helper lands.
+/// Lid-closed uses `pmset disablesleep` via SoftOffAwakeHelper (LaunchDaemon + lease socket).
 @MainActor
 final class AwakeService: ObservableObject {
     enum OpenLidDuration: Int, CaseIterable, Identifiable {
@@ -52,13 +52,18 @@ final class AwakeService: ObservableObject {
     @Published private(set) var openLidEndsAt: Date?
     @Published private(set) var lidClosedEndsAt: Date?
 
-    /// Privileged lid-closed path not wired yet.
+    /// True when the privileged helper answers ping (installed + running).
     @Published private(set) var lidClosedHelperAvailable = false
+    @Published private(set) var helperInstalledOnDisk = false
+    @Published private(set) var helperBusy = false
 
     private var assertionID: IOPMAssertionID = 0
     private var openLidTimer: Task<Void, Never>?
     private var lidClosedTimer: Task<Void, Never>?
+    private var renewTask: Task<Void, Never>?
+    private var probeTask: Task<Void, Never>?
     private let defaults: UserDefaults
+    private let helper: AwakeHelperClient
 
     private enum Keys {
         static let openLidDuration = "awake.openLidDuration"
@@ -69,8 +74,9 @@ final class AwakeService: ObservableObject {
         static let uncleanAwake = "awake.uncleanActive"
     }
 
-    init(defaults: UserDefaults = .standard) {
+    init(defaults: UserDefaults = .standard, helper: AwakeHelperClient? = nil) {
         self.defaults = defaults
+        self.helper = helper ?? AwakeHelperClient()
 
         let storedDuration = defaults.object(forKey: Keys.openLidDuration) as? Int
         self.openLidDuration = OpenLidDuration(rawValue: storedDuration ?? 30) ?? .minutes30
@@ -80,10 +86,9 @@ final class AwakeService: ObservableObject {
         self.lidClosedMaxMinutes = min(180, max(15, maxMinutes))
         self.restoreSleepOnQuit = defaults.object(forKey: Keys.restoreSleepOnQuit) as? Bool ?? true
 
-        // TODO(Awake): Probe privileged helper / SMJobBless for pmset disablesleep.
-        lidClosedHelperAvailable = false
-
+        refreshHelperAvailability()
         recoverUncleanExitIfNeeded()
+        startHelperProbe()
     }
 
     var statusSummary: String? {
@@ -100,6 +105,59 @@ final class AwakeService: ObservableObject {
 
     var bagHeatWarning: String {
         "Don’t leave the Mac in a bag while awake — heat risk. SoftOff restores normal sleep on quit."
+    }
+
+    var helperStatusLabel: String {
+        if lidClosedHelperAvailable { return "Helper installed · running" }
+        if helperInstalledOnDisk { return "Helper installed · not running" }
+        if helper.bundledHelperURL() != nil { return "Helper not installed" }
+        return "Helper binary missing from app"
+    }
+
+    func refreshHelperAvailability() {
+        helperInstalledOnDisk = helper.isInstalledOnDisk
+        lidClosedHelperAvailable = helper.isReachable
+        if !lidClosedHelperAvailable && lidClosedActive {
+            // Lease will expire in the daemon; mirror UI.
+            lidClosedActive = false
+            lidClosedEndsAt = nil
+            stopRenewLoop()
+            clearUncleanIfIdle()
+        }
+    }
+
+    // MARK: - Helper install
+
+    func installHelper() {
+        helperBusy = true
+        lastError = nil
+        defer { helperBusy = false }
+        do {
+            try helper.installHelper()
+            refreshHelperAvailability()
+            if !lidClosedHelperAvailable {
+                lastError = "Installed, but helper is not reachable yet — retry in a moment"
+            }
+        } catch {
+            lastError = error.localizedDescription
+            refreshHelperAvailability()
+        }
+    }
+
+    func uninstallHelper() {
+        helperBusy = true
+        lastError = nil
+        defer { helperBusy = false }
+        // Always clear sleep-disable before removing the daemon.
+        _ = setLidClosedAwake(false)
+        do {
+            try helper.uninstallHelper()
+            lidClosedHelperAvailable = false
+            helperInstalledOnDisk = false
+        } catch {
+            lastError = error.localizedDescription
+            refreshHelperAvailability()
+        }
     }
 
     // MARK: - Open lid (IOPM)
@@ -140,13 +198,14 @@ final class AwakeService: ObservableObject {
         }
     }
 
-    // MARK: - Lid closed (pmset stub)
+    // MARK: - Lid closed (privileged helper)
 
     @discardableResult
     func setLidClosedAwake(_ enabled: Bool) -> Bool {
         if enabled {
+            refreshHelperAvailability()
             guard lidClosedHelperAvailable else {
-                lastError = "Lid-closed awake needs the SoftOff helper (not installed yet)"
+                lastError = "Install the SoftOff Awake helper in Settings → Awake"
                 return false
             }
             if lidClosedACOnly && !isOnACPower() {
@@ -158,24 +217,59 @@ final class AwakeService: ObservableObject {
                 return false
             }
 
-            // TODO(Awake): Call privileged helper → `pmset -a disablesleep 1` with lease.
-            lastError = "Lid-closed helper not wired"
-            return false
+            let maxMinutes = min(180, max(15, lidClosedMaxMinutes))
+            let request = AwakeHelperRequest(
+                cmd: .enable,
+                leaseSeconds: AwakeHelperConst.defaultLeaseSeconds,
+                maxSeconds: maxMinutes * 60,
+                requireAC: lidClosedACOnly,
+                batteryFloor: batteryFloorPercent
+            )
+            do {
+                let response = try helper.send(request)
+                guard response.ok else {
+                    lastError = response.message
+                    lidClosedActive = false
+                    return false
+                }
+                lidClosedActive = true
+                if let ends = response.sessionEndsAt {
+                    lidClosedEndsAt = Date(timeIntervalSince1970: ends)
+                } else {
+                    lidClosedEndsAt = Date().addingTimeInterval(TimeInterval(maxMinutes * 60))
+                }
+                defaults.set(true, forKey: Keys.uncleanAwake)
+                startRenewLoop()
+                scheduleLidClosedUITimeout(maxMinutes: maxMinutes)
+                lastError = nil
+                return true
+            } catch {
+                lastError = error.localizedDescription
+                lidClosedActive = false
+                return false
+            }
         } else {
-            // TODO(Awake): Helper → `pmset -a disablesleep 0`
-            lidClosedActive = false
-            lidClosedEndsAt = nil
+            stopRenewLoop()
             lidClosedTimer?.cancel()
             lidClosedTimer = nil
+            lidClosedEndsAt = nil
+            if helper.isReachable {
+                do {
+                    let response = try helper.send(.init(cmd: .disable))
+                    if !response.ok {
+                        lastError = response.message
+                    } else {
+                        lastError = nil
+                    }
+                } catch {
+                    // Best-effort: lease expiry still clears disablesleep.
+                    lastError = "Could not reach helper to clear sleep-disable; lease will expire"
+                }
+            }
+            lidClosedActive = false
             clearUncleanIfIdle()
-            lastError = nil
             return true
         }
-    }
-
-    /// Simulated enable for UI/preview when helper is missing — never touches pmset.
-    func previewArmLidClosedUI() {
-        lidClosedActive = false
     }
 
     func stopAll(reason: String? = nil) {
@@ -188,19 +282,107 @@ final class AwakeService: ObservableObject {
 
     func handleAppWillTerminate() {
         guard restoreSleepOnQuit else { return }
-        stopAll()
-        defaults.set(false, forKey: Keys.uncleanAwake)
-        // TODO(Awake): Ensure helper cleared SleepDisabled even if assertions already released.
-    }
-
-    private func recoverUncleanExitIfNeeded() {
-        guard defaults.bool(forKey: Keys.uncleanAwake) else { return }
-        // Best-effort: release any stale local assertion state and clear unclean flag.
+        stopRenewLoop()
+        // Prefer explicit disable so sleep restores immediately (not after lease).
+        if helper.isReachable {
+            _ = try? helper.send(.init(cmd: .disable))
+        }
         stopOpenLidAssertion()
         openLidActive = false
         lidClosedActive = false
+        lidClosedEndsAt = nil
         defaults.set(false, forKey: Keys.uncleanAwake)
-        // TODO(Awake): Ask helper to force `disablesleep 0` after crash.
+    }
+
+    // MARK: - Private
+
+    private func recoverUncleanExitIfNeeded() {
+        guard defaults.bool(forKey: Keys.uncleanAwake) else { return }
+        stopOpenLidAssertion()
+        openLidActive = false
+        // Ask helper to force-clear disablesleep after crash / forced quit.
+        if helper.isReachable {
+            _ = try? helper.send(.init(cmd: .disable))
+        }
+        lidClosedActive = false
+        lidClosedEndsAt = nil
+        defaults.set(false, forKey: Keys.uncleanAwake)
+    }
+
+    private func startHelperProbe() {
+        probeTask?.cancel()
+        probeTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 5_000_000_000)
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    self?.refreshHelperAvailability()
+                }
+            }
+        }
+    }
+
+    private func startRenewLoop() {
+        renewTask?.cancel()
+        renewTask = Task { [weak self] in
+            // Renew at half the lease window.
+            let interval = UInt64(max(5, AwakeHelperConst.defaultLeaseSeconds / 2)) * 1_000_000_000
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: interval)
+                guard !Task.isCancelled else { return }
+                await MainActor.run {
+                    self?.renewLeaseOrStop()
+                }
+            }
+        }
+    }
+
+    private func stopRenewLoop() {
+        renewTask?.cancel()
+        renewTask = nil
+    }
+
+    private func renewLeaseOrStop() {
+        guard lidClosedActive else {
+            stopRenewLoop()
+            return
+        }
+        do {
+            let response = try helper.send(.init(
+                cmd: .renew,
+                leaseSeconds: AwakeHelperConst.defaultLeaseSeconds
+            ))
+            if !response.ok {
+                lidClosedActive = false
+                lidClosedEndsAt = nil
+                stopRenewLoop()
+                clearUncleanIfIdle()
+                lastError = "Lid-closed awake ended: \(response.message)"
+            } else if let ends = response.sessionEndsAt {
+                lidClosedEndsAt = Date(timeIntervalSince1970: ends)
+            }
+        } catch {
+            // Daemon watchdog clears on missed lease; mirror UI.
+            lidClosedActive = false
+            lidClosedEndsAt = nil
+            stopRenewLoop()
+            clearUncleanIfIdle()
+            lastError = "Lost helper connection — sleep restore via lease expiry"
+        }
+    }
+
+    private func scheduleLidClosedUITimeout(maxMinutes: Int) {
+        lidClosedTimer?.cancel()
+        let seconds = maxMinutes * 60
+        lidClosedTimer = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(seconds) * 1_000_000_000)
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                guard let self, self.lidClosedActive else { return }
+                _ = self.setLidClosedAwake(false)
+                self.lastError = "Lid-closed awake reached \(maxMinutes)m max"
+            }
+        }
     }
 
     private func scheduleOpenLidTimeout() {
@@ -235,7 +417,6 @@ final class AwakeService: ObservableObject {
     }
 
     private func isOnACPower() -> Bool {
-        // Lightweight heuristic via IOPowerSources; default true if unknown so AC-only can still gate when readable.
         let info = IOPSCopyPowerSourcesInfo()?.takeRetainedValue()
         let list = IOPSCopyPowerSourcesList(info)?.takeRetainedValue() as? [CFTypeRef] ?? []
         for source in list {

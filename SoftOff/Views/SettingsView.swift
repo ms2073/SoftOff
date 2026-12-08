@@ -120,9 +120,38 @@ struct SettingsView: View {
                     )
                 )
 
-                Text("Lid-closed awake needs a privileged helper (not installed in this build). Open-lid keep-awake uses IOPM assertions.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                Section("Privileged helper") {
+                    LabeledContent("Status", value: appModel.awake.helperStatusLabel)
+
+                    HStack {
+                        if appModel.awake.lidClosedHelperAvailable || appModel.awake.helperInstalledOnDisk {
+                            Button(appModel.awake.helperBusy ? "Working…" : "Uninstall helper") {
+                                appModel.awake.uninstallHelper()
+                            }
+                            .disabled(appModel.awake.helperBusy)
+                        } else {
+                            Button(appModel.awake.helperBusy ? "Installing…" : "Install helper…") {
+                                appModel.awake.installHelper()
+                            }
+                            .disabled(appModel.awake.helperBusy)
+                        }
+
+                        Button("Refresh") {
+                            appModel.awake.refreshHelperAvailability()
+                        }
+                        .disabled(appModel.awake.helperBusy)
+                    }
+
+                    Text("Installs a LaunchDaemon that can toggle `pmset disablesleep` under a short lease. Sleep is restored on lease expiry, AC unplug, battery floor, session timeout, quit, or crash. Admin password required once.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                if let err = appModel.awake.lastError {
+                    Text(err)
+                        .font(.caption)
+                        .foregroundStyle(.red)
+                }
             }
             .padding()
             .tabItem { Label("Awake", systemImage: "cup.and.saucer") }

@@ -58,11 +58,17 @@ struct AwakeSection: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text("Lid closed · Stay awake")
                         .font(.subheadline.weight(.medium))
-                    Text(awake.lidClosedHelperAvailable
-                         ? "AC-only · \(awake.lidClosedMaxMinutes)m max · \(awake.batteryFloorPercent)% floor"
-                         : "Helper required · safety defaults ready")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
+                    if awake.lidClosedActive, let ends = awake.lidClosedEndsAt {
+                        Text("Ends \(ends, style: .time) · \(awake.helperStatusLabel)")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text(awake.lidClosedHelperAvailable
+                             ? "AC-only · \(awake.lidClosedMaxMinutes)m max · \(awake.batteryFloorPercent)% floor"
+                             : awake.helperStatusLabel)
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 Spacer(minLength: 4)
                 AwakePillButton(
@@ -75,6 +81,24 @@ struct AwakeSection: View {
                     } else {
                         confirmLidClosed = true
                     }
+                }
+            }
+
+            if !awake.lidClosedHelperAvailable {
+                HStack(spacing: 8) {
+                    Button(awake.helperBusy ? "Installing…" : "Install helper…") {
+                        awake.installHelper()
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(awake.helperBusy)
+
+                    Button("Refresh") {
+                        awake.refreshHelperAvailability()
+                    }
+                    .buttonStyle(.plain)
+                    .font(.caption)
+                    .disabled(awake.helperBusy)
                 }
             }
 

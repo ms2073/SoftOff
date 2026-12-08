@@ -10,7 +10,10 @@ Menu-bar desk control for Mac: software display on/off, lid-open built-in off, W
 2. Lid-open built-in off via **Externals** mode + fail-safe restore  
 3. Quick modes: Laptop / Externals / Extend (+ hotkey HUD placeholder)  
 4. Named desk profiles (± apply-on-connect)  
-5. Safe defaults (restore on quit / unplug)
+5. Safe defaults (restore on quit / unplug)  
+6. Awake: open-lid IOPM keep-awake + lid-closed privileged helper (`SoftOffAwakeHelper`)
+
+Lid-closed stay-awake installs a LaunchDaemon (admin once) that leases `pmset disablesleep` with AC/battery/timeout/quit restore. See Settings → Awake or the store doc `softoff-awake-helper.md`.
 
 ## Build
 

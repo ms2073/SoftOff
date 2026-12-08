@@ -231,6 +231,24 @@ final class AppModel: ObservableObject {
         return ok
     }
 
+    func installAwakeHelper() {
+        awake.installHelper()
+        if awake.lidClosedHelperAvailable {
+            statusMessage = "Awake helper installed"
+        } else if let err = awake.lastError {
+            showError(err)
+        }
+    }
+
+    func uninstallAwakeHelper() {
+        awake.uninstallHelper()
+        if !awake.helperInstalledOnDisk {
+            statusMessage = "Awake helper uninstalled"
+        } else if let err = awake.lastError {
+            showError(err)
+        }
+    }
+
     private func evaluateRiskPostChange(before: Set<CGDirectDisplayID>) {
         let riskyNewSoftOff = displayService.softOffIDs.subtracting(before)
         guard !riskyNewSoftOff.isEmpty else { return }

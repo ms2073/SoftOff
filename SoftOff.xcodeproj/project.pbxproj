@@ -11,26 +11,40 @@
 		22A3C9169671CE32DCFC3944 /* QuickModesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */; };
 		37AEF6C673A54E9AB310BF3F /* DisplayListSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22220FC41A610E0CC70B4754 /* DisplayListSection.swift */; };
 		3DB32054F692A8025AF8F579 /* SnapshotExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F2082B63347A6484388CCE /* SnapshotExporter.swift */; };
+		60B040174553AC41D7BA44C3 /* AwakeHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 790520C3951E0D83E0B35478 /* AwakeHelperProtocol.swift */; };
 		6317C38D8046A8C33E484992 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 602D93EEB71D2D705564D464 /* SettingsView.swift */; };
 		639FE888D853ED2F7A11E688 /* FailSafeService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5385A7CB0FF4D8BBF9930AE8 /* FailSafeService.swift */; };
 		70184F765FBE4EEAF218FC90 /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2AFA45F9E4A462804A62983 /* HotkeyService.swift */; };
 		796A516608C84673F9DC166E /* DeskProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65ED997718D053ABD53DE871 /* DeskProfile.swift */; };
 		7B205106B9EC1DD5EA0B3748 /* DisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */; };
 		7C99A79BAFE564CCA9A23B33 /* DisplayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46906276AC578C576521F0A7 /* DisplayService.swift */; };
+		7F0E7B362803F85D01CB90E0 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4138AD17C605656F6193DE4 /* main.swift */; };
 		886F49B47E8CE0C9D8E7D0D7 /* DeskMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0362496789B7E73A408F2F85 /* DeskMode.swift */; };
 		965977A72F7CE7146270A27B /* SoftOffApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */; };
 		9EB816E2766731AF379C2230 /* FailSafeFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38A5E28A47C073129C708676 /* FailSafeFooter.swift */; };
 		A28FCE64DBBB8241060AAFE0 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CD734D130719F894832D8F /* AppModel.swift */; };
 		ABA05955B7753BB5332F0115 /* ProfilesSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3E74BEC557E523150840FF9 /* ProfilesSection.swift */; };
 		B1289D51346FC872E1586003 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52F673D56B8EDF68EC28F7BD /* AppDelegate.swift */; };
+		C5A2FD31F2B2A9FA5AF55E59 /* AwakeHelperProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 790520C3951E0D83E0B35478 /* AwakeHelperProtocol.swift */; };
 		C5E4E0C866763386999DD9AE /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3F1699C5E8852C5534C22FB /* ProfileStore.swift */; };
 		C66BB99C11B0D37906B1BAC2 /* SoftDisconnectSPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F641A16FAE4D71B33536D52 /* SoftDisconnectSPI.swift */; };
 		C8461680399E63EA38CA120C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1FDA86FEAC1C6A3574FE7666 /* Assets.xcassets */; };
+		CC7F998EE77428D21041A8E0 /* AwakeHelperClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F453B7487A08800E84A36199 /* AwakeHelperClient.swift */; };
 		CE9CB4B55D3E3EEC208864F1 /* StatusStrip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB42BE33EA6F751E037DEA7F /* StatusStrip.swift */; };
 		D5CD7E71408D9E243F94DE73 /* ModeHUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */; };
 		D651827C534EA20F9784C171 /* MenuBarPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A090DDB6F8029BE73C7E973 /* MenuBarPanel.swift */; };
 		E3513415AAB42512BDA0F164 /* AwakeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F15018AFDB9E1D973027916F /* AwakeSection.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5A7B5EFC10E3C4FE4F945457 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FACEE9A6FAB51BD40E52E810 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 20B5DB477EA8AA67079D0FA0;
+			remoteInfo = SoftOffAwakeHelper;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		0362496789B7E73A408F2F85 /* DeskMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskMode.swift; sourceTree = "<group>"; };
@@ -46,6 +60,7 @@
 		56A79C083D1779B934774527 /* SoftOff.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SoftOff.entitlements; sourceTree = "<group>"; };
 		602D93EEB71D2D705564D464 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		65ED997718D053ABD53DE871 /* DeskProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeskProfile.swift; sourceTree = "<group>"; };
+		790520C3951E0D83E0B35478 /* AwakeHelperProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeHelperProtocol.swift; sourceTree = "<group>"; };
 		79F2082B63347A6484388CCE /* SnapshotExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapshotExporter.swift; sourceTree = "<group>"; };
 		7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoftOffApp.swift; sourceTree = "<group>"; };
 		952A4A76BEFAC289E0A9406A /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
@@ -53,15 +68,26 @@
 		B3F1699C5E8852C5534C22FB /* ProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileStore.swift; sourceTree = "<group>"; };
 		C4FFA2C74A6D2BAE7C237ABA /* AwakeService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeService.swift; sourceTree = "<group>"; };
 		C61943DEE4C69B6DF3713E54 /* SoftOff.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SoftOff.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D133D7766BD4639B57EC908D /* SoftOffAwakeHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = SoftOffAwakeHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		DC7B478E5A0898D5A5013EE0 /* QuickModesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickModesSection.swift; sourceTree = "<group>"; };
 		DE60F2586AAF337C07899D53 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E2AFA45F9E4A462804A62983 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		E4138AD17C605656F6193DE4 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		F15018AFDB9E1D973027916F /* AwakeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeSection.swift; sourceTree = "<group>"; };
 		F3C550AB04BAF32055CEFA36 /* ModeHUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeHUD.swift; sourceTree = "<group>"; };
 		F3E74BEC557E523150840FF9 /* ProfilesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfilesSection.swift; sourceTree = "<group>"; };
+		F453B7487A08800E84A36199 /* AwakeHelperClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeHelperClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		3C53E9B141650357D6F861D5 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				790520C3951E0D83E0B35478 /* AwakeHelperProtocol.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		64146C2E975B930262D80601 /* SoftOff */ = {
 			isa = PBXGroup;
 			children = (
@@ -71,6 +97,7 @@
 				79F2082B63347A6484388CCE /* SnapshotExporter.swift */,
 				56A79C083D1779B934774527 /* SoftOff.entitlements */,
 				7E6D7AB565D3ECB10E202AC2 /* SoftOffApp.swift */,
+				E52165DB7D8C37515F72EB5B /* Helper */,
 				8347CCB1C79CBF1D5439B943 /* Models */,
 				7E32BE9B008CE8198588B942 /* Services */,
 				EF60AF11953886A0FA0D3909 /* Views */,
@@ -82,6 +109,7 @@
 			isa = PBXGroup;
 			children = (
 				C61943DEE4C69B6DF3713E54 /* SoftOff.app */,
+				D133D7766BD4639B57EC908D /* SoftOffAwakeHelper */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -110,12 +138,30 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		984CAF77382A0B6AAC7FC95B /* SoftOffAwakeHelper */ = {
+			isa = PBXGroup;
+			children = (
+				E4138AD17C605656F6193DE4 /* main.swift */,
+			);
+			path = SoftOffAwakeHelper;
+			sourceTree = "<group>";
+		};
 		9C7DA8204A6A9F6E132A2D5D = {
 			isa = PBXGroup;
 			children = (
+				3C53E9B141650357D6F861D5 /* Shared */,
 				64146C2E975B930262D80601 /* SoftOff */,
+				984CAF77382A0B6AAC7FC95B /* SoftOffAwakeHelper */,
 				65B27457DE3D5029B314CA43 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		E52165DB7D8C37515F72EB5B /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				F453B7487A08800E84A36199 /* AwakeHelperClient.swift */,
+			);
+			path = Helper;
 			sourceTree = "<group>";
 		};
 		EF60AF11953886A0FA0D3909 /* Views */ = {
@@ -137,16 +183,35 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		20B5DB477EA8AA67079D0FA0 /* SoftOffAwakeHelper */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1E53121EB6AD944558BE6497 /* Build configuration list for PBXNativeTarget "SoftOffAwakeHelper" */;
+			buildPhases = (
+				2852EF873131BC322CC27014 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SoftOffAwakeHelper;
+			packageProductDependencies = (
+			);
+			productName = SoftOffAwakeHelper;
+			productReference = D133D7766BD4639B57EC908D /* SoftOffAwakeHelper */;
+			productType = "com.apple.product-type.tool";
+		};
 		C304970C40520428330DD092 /* SoftOff */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 76000529D70B64E9549B8C4F /* Build configuration list for PBXNativeTarget "SoftOff" */;
 			buildPhases = (
 				E8B42534FCCFBB576D68F768 /* Sources */,
 				6B254831DD3C02C665E6F1D9 /* Resources */,
+				A1990AC5ED267EC9FE488F96 /* Embed SoftOffAwakeHelper */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				CF4FE88E079CCFCA88E1ED9F /* PBXTargetDependency */,
 			);
 			name = SoftOff;
 			packageProductDependencies = (
@@ -181,6 +246,7 @@
 			projectRoot = "";
 			targets = (
 				C304970C40520428330DD092 /* SoftOff */,
+				20B5DB477EA8AA67079D0FA0 /* SoftOffAwakeHelper */,
 			);
 		};
 /* End PBXProject section */
@@ -196,13 +262,46 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A1990AC5ED267EC9FE488F96 /* Embed SoftOffAwakeHelper */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed SoftOffAwakeHelper";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\nHELPER=\"${BUILT_PRODUCTS_DIR}/SoftOffAwakeHelper\"\nDEST=\"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/MacOS\"\nmkdir -p \"${DEST}\"\n/bin/cp -f \"${HELPER}\" \"${DEST}/SoftOffAwakeHelper\"\n/bin/chmod 755 \"${DEST}/SoftOffAwakeHelper\"\n/usr/bin/codesign --force --sign - --timestamp=none \"${DEST}/SoftOffAwakeHelper\" || true\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
+		2852EF873131BC322CC27014 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C5A2FD31F2B2A9FA5AF55E59 /* AwakeHelperProtocol.swift in Sources */,
+				7F0E7B362803F85D01CB90E0 /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E8B42534FCCFBB576D68F768 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				B1289D51346FC872E1586003 /* AppDelegate.swift in Sources */,
 				A28FCE64DBBB8241060AAFE0 /* AppModel.swift in Sources */,
+				CC7F998EE77428D21041A8E0 /* AwakeHelperClient.swift in Sources */,
+				60B040174553AC41D7BA44C3 /* AwakeHelperProtocol.swift in Sources */,
 				E3513415AAB42512BDA0F164 /* AwakeSection.swift in Sources */,
 				129AF8572FB971ADBC3FA9F4 /* AwakeService.swift in Sources */,
 				886F49B47E8CE0C9D8E7D0D7 /* DeskMode.swift in Sources */,
@@ -228,7 +327,36 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		CF4FE88E079CCFCA88E1ED9F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 20B5DB477EA8AA67079D0FA0 /* SoftOffAwakeHelper */;
+			targetProxy = 5A7B5EFC10E3C4FE4F945457 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3EABBC77809BE747A1634C13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = app.softoff.SoftOff.AwakeHelper;
+				PRODUCT_NAME = SoftOffAwakeHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
 		67EC81D981EE9140E8AF96DC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -392,9 +520,39 @@
 			};
 			name = Release;
 		};
+		EF47F282B6E2998E98A47ACC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				OTHER_SWIFT_FLAGS = "$(inherited) -parse-as-library";
+				PRODUCT_BUNDLE_IDENTIFIER = app.softoff.SoftOff.AwakeHelper;
+				PRODUCT_NAME = SoftOffAwakeHelper;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1E53121EB6AD944558BE6497 /* Build configuration list for PBXNativeTarget "SoftOffAwakeHelper" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EABBC77809BE747A1634C13 /* Debug */,
+				EF47F282B6E2998E98A47ACC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		76000529D70B64E9549B8C4F /* Build configuration list for PBXNativeTarget "SoftOff" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

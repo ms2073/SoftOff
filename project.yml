@@ -12,6 +12,23 @@ settings:
     CODE_SIGNING_ALLOWED: "YES"
     CODE_SIGNING_REQUIRED: "NO"
 targets:
+  SoftOffAwakeHelper:
+    type: tool
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: SoftOffAwakeHelper
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.softoff.SoftOff.AwakeHelper
+        PRODUCT_NAME: SoftOffAwakeHelper
+        SKIP_INSTALL: true
+        CREATE_INFOPLIST_SECTION_IN_BINARY: YES
+        OTHER_SWIFT_FLAGS: "$(inherited) -parse-as-library"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGNING_ALLOWED: "YES"
+        CODE_SIGNING_REQUIRED: "NO"
   SoftOff:
     type: application
     platform: macOS
@@ -20,6 +37,23 @@ targets:
       - path: SoftOff
         excludes:
           - Resources/**
+      - path: Shared
+    dependencies:
+      - target: SoftOffAwakeHelper
+        embed: false
+        link: false
+        codeSign: false
+    postBuildScripts:
+      - name: Embed SoftOffAwakeHelper
+        basedOnDependencyAnalysis: false
+        script: |
+          set -euo pipefail
+          HELPER="${BUILT_PRODUCTS_DIR}/SoftOffAwakeHelper"
+          DEST="${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/Contents/MacOS"
+          mkdir -p "${DEST}"
+          /bin/cp -f "${HELPER}" "${DEST}/SoftOffAwakeHelper"
+          /bin/chmod 755 "${DEST}/SoftOffAwakeHelper"
+          /usr/bin/codesign --force --sign - --timestamp=none "${DEST}/SoftOffAwakeHelper" || true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.softoff.SoftOff
