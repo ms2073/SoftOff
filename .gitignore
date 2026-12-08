@@ -1,12 +1,33 @@
+# Xcode / build
 build/
 DerivedData/
 *.xcuserstate
 xcuserdata/
-.DS_Store
 *.moved-aside
 *.hmap
 *.ipa
 *.dSYM.zip
 *.dSYM
-.playwright-mcp/
+
+# Local release artifacts (ship via Releases, not git)
 dist/
+*.app
+*.dmg
+*.pkg
+*.zip
+
+# OS / tooling
+.DS_Store
+.playwright-mcp/
+
+# Secrets / local env (never commit)
+*.p12
+*.cer
+*.mobileprovision
+.env
+.env.*
+!.env.example
+secrets/
+**/AuthKey_*.p8
+**/api-key*
+**/notarize*
